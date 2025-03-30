@@ -26,7 +26,7 @@
 		9D2885BB4ECE21D3E932F26E /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		ED6E8B75D94FD6782F7FD275 /* eCommerceApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = eCommerceApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F3661E28414D240869F7A609 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
-		F87E42F7BF494CCC6830BCBD /* ZipyiOS */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ZipyiOS; path = ../ZipyiOS; sourceTree = SOURCE_ROOT; };
+		F87E42F7BF494CCC6830BCBD /* ZipyiOS */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ZipyiOS; path = "../zipy-mobilesdk-ios/ZipyiOS"; sourceTree = SOURCE_ROOT; };
 		FF184DB578A41C2D2DA0101A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -189,7 +189,7 @@
 			);
 			mainGroup = 00BDDBA6450C8D5EE2F17740;
 			packageReferences = (
-				BB3B8991E5EAE4805DB64810 /* XCLocalSwiftPackageReference "/Users/namrata/Downloads/ZipyiOS" */,
+				4B15CA5AABAB4E7DE6B6CBE3 /* XCLocalSwiftPackageReference "/Users/sandesh/zipy-mobilesdk-ios/ZipyiOS" */,
 			);
 			projectDirPath = "";
 			projectRoot = "";
@@ -392,9 +392,9 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		BB3B8991E5EAE4805DB64810 /* XCLocalSwiftPackageReference "/Users/namrata/Downloads/ZipyiOS" */ = {
+		4B15CA5AABAB4E7DE6B6CBE3 /* XCLocalSwiftPackageReference "/Users/sandesh/zipy-mobilesdk-ios/ZipyiOS" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = /Users/namrata/Downloads/ZipyiOS;
+			relativePath = "/Users/sandesh/zipy-mobilesdk-ios/ZipyiOS";
 		};
 /* End XCLocalSwiftPackageReference section */
 

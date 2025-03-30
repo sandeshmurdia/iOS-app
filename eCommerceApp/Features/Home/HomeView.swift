@@ -1,6 +1,7 @@
 import SwiftUI
+import ZipyiOS
 
-struct Product: Identifiable {
+struct Product: Identifiable, Equatable {
     let id = UUID()
     let name: String
     let price: Double
@@ -9,6 +10,10 @@ struct Product: Identifiable {
     let category: String
     let rating: Double
     let reviewCount: Int
+    let isFeatured: Bool
+    let discount: Double?
+    let colors: [String]
+    let sizes: [String]
 }
 
 class HomeViewModel: ObservableObject {
@@ -19,6 +24,9 @@ class HomeViewModel: ObservableObject {
     @Published var sortOption: SortOption = .featured
     @Published var currentPage = 1
     @Published var hasMorePages = true
+    @Published var showingError = false
+    @Published var errorMessage = ""
+    @Published var networkResponse: String = ""  // Added for API responses
     
     private let itemsPerPage = 10
     private var allProducts: [Product] = []
@@ -66,8 +74,11 @@ class HomeViewModel: ObservableObject {
     }
     
     var paginatedProducts: [Product] {
+        guard !filteredProducts.isEmpty else { return [] }
         let startIndex = (currentPage - 1) * itemsPerPage
-        return Array(filteredProducts[startIndex..<min(startIndex + itemsPerPage, filteredProducts.count)])
+        let endIndex = min(startIndex + itemsPerPage, filteredProducts.count)
+        guard startIndex < endIndex else { return [] }
+        return Array(filteredProducts[startIndex..<endIndex])
     }
     
     init() {
@@ -75,75 +86,181 @@ class HomeViewModel: ObservableObject {
     }
     
     func loadProducts() {
-        guard products.isEmpty else { return }  // Only load if products are empty
+        guard products.isEmpty else { return }
         isLoading = true
         
         // Simulate API call with more products
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
             guard let self = self else { return }
             
+            do {
             self.allProducts = [
                 // Sports Category
-                Product(name: "Nike Air Max", price: 129.99, imageURL: "nike", description: "Comfortable running shoes for professional athletes", category: "Sports", rating: 4.5, reviewCount: 45),
-                Product(name: "Yoga Mat Premium", price: 29.99, imageURL: "yoga", description: "Premium yoga mat with extra cushioning", category: "Sports", rating: 4.3, reviewCount: 78),
-                Product(name: "Training Gloves", price: 24.99, imageURL: "gloves", description: "Professional training gloves", category: "Sports", rating: 4.4, reviewCount: 56),
-                Product(name: "Running Shoes Pro", price: 89.99, imageURL: "shoes", description: "Professional running shoes with advanced cushioning", category: "Sports", rating: 4.6, reviewCount: 145),
-                Product(name: "Dumbbell Set", price: 149.99, imageURL: "dumbbell", description: "Adjustable dumbbell set for home gym", category: "Sports", rating: 4.7, reviewCount: 89),
-                Product(name: "Basketball", price: 29.99, imageURL: "basketball", description: "Professional indoor/outdoor basketball", category: "Sports", rating: 4.5, reviewCount: 67),
-                Product(name: "Tennis Racket", price: 79.99, imageURL: "tennis", description: "Professional tennis racket", category: "Sports", rating: 4.6, reviewCount: 34),
-                Product(name: "Gym Bag", price: 39.99, imageURL: "gym_bag", description: "Spacious gym bag with compartments", category: "Sports", rating: 4.4, reviewCount: 91),
-                
+                    Product(name: "Nike Air Max", price: 129.99, imageURL: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRboli_WXAxAOH8xv0JlflAkRW00s9P0tYL0Q&s", description: "Comfortable running shoes for professional athletes", category: "Sports", rating: 4.5, reviewCount: 45, isFeatured: true, discount: 0.1, colors: ["Black", "White", "Red"], sizes: ["US 7", "US 8", "US 9", "US 10"]),
+              
                 // Electronics Category
-                Product(name: "iPhone 13 Pro", price: 999.99, imageURL: "iphone", description: "Latest iPhone with Pro camera system", category: "Electronics", rating: 4.8, reviewCount: 128),
-                Product(name: "MacBook Pro", price: 1299.99, imageURL: "macbook", description: "Powerful laptop for professionals", category: "Electronics", rating: 4.9, reviewCount: 256),
-                Product(name: "AirPods Pro", price: 249.99, imageURL: "airpods", description: "Wireless earbuds with noise cancellation", category: "Electronics", rating: 4.7, reviewCount: 89),
-                
+                    Product(name: "iPhone 13 Pro", price: 999.99, imageURL: "https://www.apple.com/v/iphone-16/f/images/overview/apple-intelligence/apple_intelligence_endframe__ewm1810mnb0i_xlarge.jpg", description: "Latest iPhone with Pro camera system", category: "Electronics", rating: 4.8, reviewCount: 128, isFeatured: true, discount: nil, colors: ["Graphite", "Gold", "Silver"], sizes: ["128GB", "256GB", "512GB"]),
+               
                 // Home Category
-                Product(name: "Coffee Maker", price: 79.99, imageURL: "coffee", description: "Automatic coffee maker", category: "Home", rating: 4.6, reviewCount: 156),
-                Product(name: "Smart TV", price: 799.99, imageURL: "tv", description: "4K Smart TV", category: "Home", rating: 4.8, reviewCount: 234),
-                Product(name: "Blender", price: 59.99, imageURL: "blender", description: "High-speed blender", category: "Home", rating: 4.4, reviewCount: 78),
-                
-                // Accessories Category
-                Product(name: "Leather Wallet", price: 49.99, imageURL: "wallet", description: "Genuine leather wallet", category: "Accessories", rating: 4.4, reviewCount: 34),
-                Product(name: "Sunglasses", price: 159.99, imageURL: "sunglasses", description: "Designer sunglasses", category: "Accessories", rating: 4.2, reviewCount: 92),
-                Product(name: "Backpack", price: 69.99, imageURL: "backpack", description: "Water-resistant backpack", category: "Accessories", rating: 4.5, reviewCount: 112)
-            ]
+                    Product(name: "Coffee Maker", price: 79.99, imageURL: "https://media.cnn.com/api/v1/images/stellar/prod/150929101049-black-coffee-stock.jpg?q=w_3000,h_3074,x_0,y_0,c_fill", description: "Automatic coffee maker with timer", category: "Home", rating: 4.6, reviewCount: 156, isFeatured: true, discount: 0.25, colors: ["Black", "Silver"], sizes: ["12-Cup"]),
+                  
+                    // Fashion Category
+                    Product(name: "Designer Watch", price: 299.99, imageURL: "https://fossil.scene7.com/is/image/FossilPartners/FS5380_main?$sfcc_fos_medium$", description: "Luxury analog watch", category: "Fashion", rating: 4.6, reviewCount: 89, isFeatured: true, discount: nil, colors: ["Gold", "Silver", "Rose Gold"], sizes: ["One Size"]),
+                          ]
             
             self.products = self.allProducts
+                
+                // Log success
+                Zipy.logMessage("Products loaded successfully: \(self.products.count) items")
+            } catch {
+                self.showingError = true
+                self.errorMessage = "Failed to load products"
+                
+                // Log error
+                let error = NSError(
+                    domain: "com.ecommerce.products",
+                    code: 500,
+                    userInfo: [
+                        NSLocalizedDescriptionKey: "Failed to load products",
+                        "errorType": "DataError",
+                        "severity": "high"
+                    ]
+                )
+                Zipy.logError("Failed to load products", exceptionObj: error)
+            }
+            
             self.isLoading = false
         }
     }
     
     func loadMoreIfNeeded(currentProduct product: Product) {
-        let thresholdIndex = products.index(products.endIndex, offsetBy: -5)
-        if products.firstIndex(where: { $0.id == product.id }) ?? 0 >= thresholdIndex {
-            loadMoreProducts()
+        guard let index = paginatedProducts.firstIndex(of: product) else { return }
+        
+        let thresholdIndex = paginatedProducts.index(paginatedProducts.endIndex, offsetBy: -3)
+        if index == thresholdIndex {
+        currentPage += 1
         }
     }
     
-    private func loadMoreProducts() {
-        guard !isLoading && hasMorePages else { return }
+    // MARK: - API Test Methods
+    
+    func performGetSuccess() {
+        let url = URL(string: "https://jsonplaceholder.typicode.com/posts/1")!
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
         
-        isLoading = true
-        currentPage += 1
-        
-        // Simulate API call for more products
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
-            guard let self = self else { return }
-            
-            let startIndex = self.products.count
-            let endIndex = min(startIndex + self.itemsPerPage, self.allProducts.count)
-            
-            if startIndex < self.allProducts.count {
-                let newProducts = Array(self.allProducts[startIndex..<endIndex])
-                self.products.append(contentsOf: newProducts)
-                self.hasMorePages = endIndex < self.allProducts.count
-            } else {
-                self.hasMorePages = false
+        URLSession.shared.dataTask(with: request) { [weak self] data, response, error in
+            DispatchQueue.main.async {
+                if let error = error {
+                    print("Error: \(error)")
+                    self?.networkResponse = "Error: \(error.localizedDescription)"
+                    return
+                }
+                
+                if let data = data,
+                   let json = try? JSONSerialization.jsonObject(with: data) {
+                    print("Success: \(json)")
+                    self?.networkResponse = "GET Success: \(json)"
+                }
             }
-            
-            self.isLoading = false
-        }
+        }.resume()
+    }
+    
+    func performGetFail() {
+        let url = URL(string: "https://jsonplaceholder.typicode.com/invalid")!
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        
+        URLSession.shared.dataTask(with: request) { [weak self] data, response, error in
+            DispatchQueue.main.async {
+                if let error = error {
+                    print("Expected error: \(error)")
+                    self?.networkResponse = "Expected error: \(error.localizedDescription)"
+                    return
+                }
+                
+                if let httpResponse = response as? HTTPURLResponse {
+                    print("Status code: \(httpResponse.statusCode)")
+                    self?.networkResponse = "GET Fail - Status code: \(httpResponse.statusCode)"
+                }
+            }
+        }.resume()
+    }
+    
+    func performPostSuccess() {
+        let url = URL(string: "https://jsonplaceholder.typicode.com/posts")!
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        
+        let body: [String: Any] = [
+            "title": "Test Post",
+            "body": "This is a test post",
+            "userId": 1
+        ]
+        
+        request.httpBody = try? JSONSerialization.data(withJSONObject: body)
+        
+        URLSession.shared.dataTask(with: request) { [weak self] data, response, error in
+            DispatchQueue.main.async {
+                if let error = error {
+                    print("Error: \(error)")
+                    self?.networkResponse = "Error: \(error.localizedDescription)"
+                    return
+                }
+                
+                if let data = data,
+                   let json = try? JSONSerialization.jsonObject(with: data) {
+                    print("Success: \(json)")
+                    self?.networkResponse = "POST Success: \(json)"
+                }
+            }
+        }.resume()
+    }
+    
+    func performPostFail() {
+        let url = URL(string: "https://jsonplaceholder.typicode.com/ddddposts")!
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        
+        let body: [String: Any] = [
+            "title": "Test Post",
+            "body": "This is a test post",
+            "userId": 1
+        ]
+        
+        request.httpBody = try? JSONSerialization.data(withJSONObject: body)
+        
+        URLSession.shared.dataTask(with: request) { [weak self] data, response, error in
+            DispatchQueue.main.async {
+                if let error = error {
+                    print("Error: \(error)")
+                    self?.networkResponse = "Error: \(error.localizedDescription)"
+                    return
+                }
+                
+                if let data = data,
+                   let json = try? JSONSerialization.jsonObject(with: data) {
+                    print("Success: \(json)")
+                    self?.networkResponse = "POST Fail - Unexpected success: \(json)"
+                }
+            }
+        }.resume()
+    }
+}
+
+struct NetworkButtonStyle: ButtonStyle {
+    let color: Color
+    
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            .background(color)
+            .foregroundColor(.white)
+            .cornerRadius(8)
+            .scaleEffect(configuration.isPressed ? 0.95 : 1.0)
     }
 }
 
@@ -151,6 +268,8 @@ struct HomeView: View {
     @StateObject private var viewModel = HomeViewModel()
     @State private var selectedProduct: Product?
     @State private var showingFilters = false
+    @State private var showingCart = false
+    @State private var selectedTab = "All"
     
     private let columns = [
         GridItem(.flexible()),
@@ -159,78 +278,87 @@ struct HomeView: View {
     
     var body: some View {
         NavigationView {
-            ScrollView {
-                VStack(spacing: 0) {
-                    // Search Bar
-                    SearchBar(text: $viewModel.searchText)
-                        .padding()
-                    
-                    // Category ScrollView
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 15) {
-                            ForEach(viewModel.categories, id: \.self) { category in
-                                NavigationLink(destination: CategoryView(category: category)) {
+            ZStack {
+                Color.white.ignoresSafeArea()
+                
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: 24) {
+                        // Search and Cart Header
+                        HStack(spacing: 12) {
+                            SearchBar(text: $viewModel.searchText)
+                            
+Button(action: {
+    NSException(name: .internalInconsistencyException, reason: "Cart crash triggered", userInfo: nil).raise()
+}) {
+    ZStack {
+        Circle()
+            .fill(Color.white)
+            .frame(width: 40, height: 40)
+            .shadow(color: Color.black.opacity(0.1), radius: 4)
+        
+        Image(systemName: "cart")
+            .font(.system(size: 16))
+            .foregroundColor(.black)
+        
+        // Cart badge
+        if !viewModel.products.isEmpty {
+            Circle()
+                .fill(Color.red)
+                .frame(width: 16, height: 16)
+                .overlay(
+                    Text("2")
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundColor(.white)
+                )
+                .offset(x: 8, y: -8)
+        }
+    }
+}
+
+                        }
+                        .padding(.horizontal)
+                        .padding(.top, 8)
+                        
+                        // Categories
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 20) {
+                                CategoryButton(
+                                    title: "All",
+                                    isSelected: selectedTab == "All",
+                                    action: { selectedTab = "All" }
+                                )
+                                
+                                ForEach(viewModel.categories, id: \.self) { category in
                                     CategoryButton(
                                         title: category,
-                                        isSelected: viewModel.selectedCategory == category,
-                                        action: {}
+                                        isSelected: selectedTab == category,
+                                        action: { selectedTab = category }
                                     )
                                 }
-                            }
-                        }
-                        .padding(.horizontal)
-                    }
-                    .padding(.vertical, 10)
-                    
-                    // Sort Button
-                    HStack {
-                        Spacer()
-                        Menu {
-                            ForEach(HomeViewModel.SortOption.allCases, id: \.self) { option in
-                                Button(action: {
-                                    viewModel.sortOption = option
-                                }) {
-                                    HStack {
-                                        Text(option.rawValue)
-                                        if viewModel.sortOption == option {
-                                            Image(systemName: "checkmark")
-                                        }
-                                    }
-                                }
-                            }
-                        } label: {
-                            HStack {
-                                Image(systemName: "arrow.up.arrow.down")
-                                Text(viewModel.sortOption.rawValue)
-                            }
-                            .foregroundColor(ColorTheme.primary)
                         }
                         .padding(.horizontal)
                     }
                     
-                    if viewModel.isLoading && viewModel.products.isEmpty {
-                        ProgressView()
-                            .padding()
-                    } else {
+                        // Products Grid
                         LazyVGrid(columns: columns, spacing: 16) {
-                            ForEach(viewModel.paginatedProducts) { product in
+                            ForEach(viewModel.paginatedProducts.filter {
+                                selectedTab == "All" ? true : $0.category == selectedTab
+                            }) { product in
                                 ProductCard(product: product)
                                     .onTapGesture {
                                         selectedProduct = product
                                     }
-                                    .onAppear {
-                                        viewModel.loadMoreIfNeeded(currentProduct: product)
                                     }
                             }
+                        .padding(.horizontal)
                         }
-                        .padding()
                     }
                 }
+            .navigationTitle("Discover")
+            .navigationBarTitleDisplayMode(.large)
             }
-            .navigationTitle("Products")
             .sheet(item: $selectedProduct) { product in
                 ProductDetailView(product: product)
-            }
         }
     }
 }
@@ -241,24 +369,24 @@ struct SearchBar: View {
     var body: some View {
         HStack {
             Image(systemName: "magnifyingglass")
-                .foregroundColor(ColorTheme.textSecondary)
+                .foregroundColor(.gray)
+                .font(.system(size: 16))
             
             TextField("Search products...", text: $text)
-                .textFieldStyle(PlainTextFieldStyle())
+                .font(.system(size: 16))
             
             if !text.isEmpty {
-                Button(action: {
-                    text = ""
-                }) {
+                Button(action: { text = "" }) {
                     Image(systemName: "xmark.circle.fill")
-                        .foregroundColor(ColorTheme.textSecondary)
+                        .foregroundColor(.gray)
+                        .font(.system(size: 16))
                 }
             }
         }
-        .padding()
-        .background(Color.white)
-        .cornerRadius(15)
-        .shadow(color: Color.black.opacity(0.1), radius: 5, x: 0, y: 5)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background(Color(UIColor.systemGray6))
+        .cornerRadius(8)
     }
 }
 
@@ -268,15 +396,15 @@ struct CategoryButton: View {
     let action: () -> Void
     
     var body: some View {
+        Button(action: action) {
         Text(title)
-            .font(.subheadline)
-            .fontWeight(.medium)
-            .padding(.horizontal, 20)
+                .font(.system(size: 14, weight: .medium))
+                .foregroundColor(isSelected ? .white : .black)
+                .padding(.horizontal, 16)
             .padding(.vertical, 8)
-            .background(isSelected ? ColorTheme.primary : Color.white)
-            .foregroundColor(isSelected ? .white : ColorTheme.text)
+                .background(isSelected ? Color.red : Color.clear)
             .cornerRadius(20)
-            .shadow(color: Color.black.opacity(0.1), radius: 3, x: 0, y: 2)
+        }
     }
 }
 
@@ -286,47 +414,89 @@ struct ProductCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             // Product Image
-            ZStack {
-                Color.gray.opacity(0.1)
-                Image(systemName: "photo.fill")
-                    .font(.system(size: 40))
-                    .foregroundColor(ColorTheme.textSecondary)
-            }
-            .frame(height: 150)
+            if #available(iOS 15.0, *) {
+                AsyncImage(url: URL(string: product.imageURL)) { phase in
+                    switch phase {
+                    case .empty:
+                        Rectangle()
+                            .fill(Color(UIColor.systemGray6))
+                            .overlay(
+                                Image(systemName: "photo")
+                                    .font(.system(size: 30))
+                                    .foregroundColor(.gray)
+                            )
+                    case .success(let image):
+                        image
+                            .resizable()
+                            .aspectRatio(contentMode: .fill)
+                    case .failure:
+                        Rectangle()
+                            .fill(Color(UIColor.systemGray6))
+                            .overlay(
+                                Image(systemName: "photo")
+                                    .font(.system(size: 30))
+                                    .foregroundColor(.gray)
+                            )
+                    @unknown default:
+                        EmptyView()
+                    }
+                }
+                .frame(height: 180)
             .frame(maxWidth: .infinity)
-            .cornerRadius(15)
+                .clipped()
+                .cornerRadius(8)
+            }
             
-            // Product Info
             VStack(alignment: .leading, spacing: 4) {
+                if product.discount != nil {
+                    Text("SALE")
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundColor(.red)
+                }
+                
                 Text(product.name)
-                    .font(.headline)
+                    .font(.system(size: 14, weight: .medium))
+                    .foregroundColor(.black)
                     .lineLimit(1)
                 
-                HStack {
+                Text(product.description)
+                    .font(.system(size: 12))
+                    .foregroundColor(.gray)
+                    .lineLimit(2)
+                
+                HStack(alignment: .firstTextBaseline) {
+                    if let discount = product.discount {
+                        Text("$\(String(format: "%.2f", product.price * (1 - discount)))")
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundColor(.black)
+                        
                     Text("$\(String(format: "%.2f", product.price))")
-                        .font(.subheadline)
-                        .foregroundColor(ColorTheme.primary)
+                            .font(.system(size: 12))
+                            .strikethrough()
+                            .foregroundColor(.gray)
+                    } else {
+                        Text("$\(String(format: "%.2f", product.price))")
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundColor(.black)
+                    }
                     
                     Spacer()
                     
-                    HStack(spacing: 4) {
+                    HStack(spacing: 2) {
                         Image(systemName: "star.fill")
-                            .foregroundColor(ColorTheme.accent)
+                            .font(.system(size: 10))
+                            .foregroundColor(.yellow)
                         Text(String(format: "%.1f", product.rating))
-                            .font(.caption)
+                            .font(.system(size: 12))
+                            .foregroundColor(.gray)
                     }
                 }
-                
-                Text(product.category)
-                    .font(.caption)
-                    .foregroundColor(ColorTheme.textSecondary)
             }
-            .padding(.horizontal, 8)
-            .padding(.vertical, 4)
+            .padding(.horizontal, 4)
         }
+        .padding(8)
         .background(Color.white)
-        .cornerRadius(15)
-        .shadow(color: Color.black.opacity(0.1), radius: 5, x: 0, y: 5)
+        .cornerRadius(12)
     }
 }
 
@@ -334,121 +504,400 @@ struct ProductDetailView: View {
     let product: Product
     @Environment(\.presentationMode) var presentationMode
     @EnvironmentObject var cartViewModel: CartViewModel
+    @State private var selectedColor: String?
+    @State private var selectedSize: String?
     @State private var quantity = 1
+    @State private var showingReviewSheet = false
+    @State private var showingShareSheet = false
+    @State private var selectedImageIndex = 0
     
     var body: some View {
-        NavigationView {
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    // Product Image
-                    Image(systemName: "photo")
+            VStack(spacing: 0) {
+                // Product Image with Navigation Bar
+                ZStack(alignment: .top) {
+                    if #available(iOS 15.0, *) {
+                        AsyncImage(url: URL(string: product.imageURL)) { phase in
+                            switch phase {
+                            case .empty:
+                                ProgressView()
+                            case .success(let image):
+                                image
                         .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .frame(height: 300)
+                                    .aspectRatio(contentMode: .fill)
+                            case .failure:
+                                Image(systemName: "photo")
+                                    .font(.system(size: 100))
+                                    .foregroundColor(.gray)
+                            @unknown default:
+                                EmptyView()
+                            }
+                        }
+                        .frame(height: 400)
                         .frame(maxWidth: .infinity)
-                        .background(Color.gray.opacity(0.1))
+                        .clipped()
+                    }
                     
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text(product.name)
-                            .font(.title)
-                            .fontWeight(.bold)
+                    // Custom Navigation Bar
+                    HStack {
+                        Button(action: {
+                            presentationMode.wrappedValue.dismiss()
+                        }) {
+                            Circle()
+                                .fill(Color.white)
+                                .frame(width: 40, height: 40)
+                                .overlay(
+                                    Image(systemName: "chevron.left")
+                                        .foregroundColor(.black)
+                                )
+                                .shadow(color: Color.black.opacity(0.1), radius: 5)
+                        }
                         
+                        Spacer()
+                        
+                        Button(action: { showingShareSheet = true }) {
+                            Circle()
+                                .fill(Color.white)
+                                .frame(width: 40, height: 40)
+                                .overlay(
+                                    Image(systemName: "square.and.arrow.up")
+                                        .foregroundColor(.black)
+                                )
+                                .shadow(color: Color.black.opacity(0.1), radius: 5)
+                        }
+                    }
+                    .padding()
+                }
+                
+                VStack(alignment: .leading, spacing: 20) {
+                    // Product Info
+                    VStack(alignment: .leading, spacing: 8) {
                         HStack {
-                            Text("$\(String(format: "%.2f", product.price))")
+                            Text(product.name)
                                 .font(.title2)
-                                .foregroundColor(ColorTheme.primary)
+                                .fontWeight(.bold)
                             
                             Spacer()
                             
+                            Button(action: { showingReviewSheet = true }) {
                             HStack(spacing: 4) {
                                 Image(systemName: "star.fill")
-                                    .foregroundColor(ColorTheme.accent)
+                                        .foregroundColor(.yellow)
                                 Text(String(format: "%.1f", product.rating))
+                                        .fontWeight(.semibold)
                                 Text("(\(product.reviewCount))")
-                                    .foregroundColor(ColorTheme.textSecondary)
+                                        .foregroundColor(.gray)
+                                }
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 6)
+                                .background(Color.gray.opacity(0.1))
+                                .cornerRadius(15)
                             }
                         }
                         
-                        Text(product.description)
-                            .font(.body)
-                            .foregroundColor(ColorTheme.textSecondary)
-                            .padding(.vertical, 8)
-                        
-                        // Quantity Selector
-                        HStack {
-                            Text("Quantity")
-                                .font(.headline)
-                            
-                            Spacer()
-                            
-                            HStack(spacing: 20) {
-                                Button(action: {
-                                    if quantity > 1 { quantity -= 1 }
-                                }) {
-                                    Image(systemName: "minus.circle.fill")
-                                        .foregroundColor(ColorTheme.primary)
-                                        .font(.title2)
-                                }
+                        Text(product.category)
+                            .font(.subheadline)
+                            .foregroundColor(.gray)
+                    }
+                    
+                    // Price
+                    HStack(alignment: .center) {
+                        if let discount = product.discount {
+                            VStack(alignment: .leading) {
+                                Text("$\(String(format: "%.2f", product.price * (1 - discount)))")
+                                    .font(.title)
+                                    .fontWeight(.bold)
+                                    .foregroundColor(ColorTheme.primary)
                                 
-                                Text("\(quantity)")
-                                    .font(.headline)
-                                    .frame(width: 40)
-                                    .multilineTextAlignment(.center)
-                                
-                                Button(action: {
-                                    if quantity < 99 { quantity += 1 }
-                                }) {
-                                    Image(systemName: "plus.circle.fill")
-                                        .foregroundColor(ColorTheme.primary)
-                                        .font(.title2)
-                                }
+                                Text("$\(String(format: "%.2f", product.price))")
+                                    .font(.title3)
+                                    .strikethrough()
+                                    .foregroundColor(.gray)
                             }
-                        }
-                        .padding(.vertical, 8)
-                        
-                        // Total Price
-                        HStack {
-                            Text("Total Price")
-                                .font(.headline)
-                            Spacer()
-                            Text("$\(String(format: "%.2f", product.price * Double(quantity)))")
-                                .font(.title3)
+                            
+                            Text("\(Int(discount * 100))% OFF")
+                                .font(.caption)
+                                .fontWeight(.bold)
+                                .foregroundColor(.white)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 4)
+                                .background(Color.red)
+                                .cornerRadius(8)
+                        } else {
+                            Text("$\(String(format: "%.2f", product.price))")
+                                .font(.title)
                                 .fontWeight(.bold)
                                 .foregroundColor(ColorTheme.primary)
                         }
-                        .padding(.vertical, 8)
+                    }
+                    
+                    // Description
+                        Text(product.description)
+                            .font(.body)
+                        .foregroundColor(.gray)
+                            .padding(.vertical, 8)
                         
-                        Button(action: {
-                            cartViewModel.addItem(product, quantity: quantity)
-                            presentationMode.wrappedValue.dismiss()
-                        }) {
-                            HStack {
-                                Image(systemName: "cart.badge.plus")
-                                Text("Add to Cart")
-                                    .fontWeight(.bold)
+                    // Colors
+                    if !product.colors.isEmpty {
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text("Select Color")
+                                .font(.headline)
+                            
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 12) {
+                                    ForEach(product.colors, id: \.self) { color in
+                                        ColorOption(
+                                            color: color,
+                                            isSelected: selectedColor == color,
+                                            action: { selectedColor = color }
+                                        )
+                                    }
+                                }
                             }
-                            .frame(maxWidth: .infinity)
+                        }
+                    }
+                    
+                    // Sizes
+                    if !product.sizes.isEmpty {
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text("Select Size")
+                                .font(.headline)
+                            
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 12) {
+                                    ForEach(product.sizes, id: \.self) { size in
+                                        SizeOption(
+                                            size: size,
+                                            isSelected: selectedSize == size,
+                                            action: { selectedSize = size }
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    
+                    // Quantity
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("Quantity")
+                            .font(.headline)
+                            
+                            HStack(spacing: 20) {
+                                Button(action: {
+                                if quantity > 1 {
+                                    quantity -= 1
+                                }
+                            }) {
+                                Image(systemName: "minus")
+                                    .font(.title3)
+                                    .foregroundColor(quantity > 1 ? .black : .gray)
+                                    .frame(width: 44, height: 44)
+                                    .background(Color.gray.opacity(0.1))
+                                    .cornerRadius(12)
+                                }
+                                
+                                Text("\(quantity)")
+                                .font(.title3)
+                                .fontWeight(.semibold)
+                                .frame(width: 44)
+                            
+                            Button(action: { quantity += 1 }) {
+                                Image(systemName: "plus")
+                                    .font(.title3)
+                                    .foregroundColor(.black)
+                                    .frame(width: 44, height: 44)
+                                    .background(Color.gray.opacity(0.1))
+                                    .cornerRadius(12)
+                            }
+                        }
+                    }
+                    
+                    Spacer()
+                    
+                    // Add to Cart Button
+                    Button(action: {
+                        addToCart()
+                    }) {
+                        HStack {
+                            VStack(alignment: .leading) {
+                            Text("Total Price")
+                                    .font(.caption)
+                                    .foregroundColor(.gray)
+                            Text("$\(String(format: "%.2f", product.price * Double(quantity)))")
+                                .font(.title3)
+                                .fontWeight(.bold)
+                                    .foregroundColor(.white)
+                            }
+                            
+                            Spacer()
+                            
+                                Text("Add to Cart")
+                                .font(.headline)
+                                .foregroundColor(.white)
+                            }
                             .padding()
                             .background(
                                 LinearGradient(
-                                    gradient: Gradient(colors: [ColorTheme.primary, ColorTheme.secondary]),
+                                gradient: Gradient(colors: [ColorTheme.primary, ColorTheme.primary.opacity(0.8)]),
                                     startPoint: .leading,
                                     endPoint: .trailing
                                 )
                             )
-                            .foregroundColor(.white)
-                            .cornerRadius(15)
-                        }
-                        .padding(.top)
+                        .cornerRadius(20)
                     }
-                    .padding()
+                }
+                .padding(20)
+            }
+        }
+        .edgesIgnoringSafeArea(.top)
+        .navigationBarHidden(true)
+        .sheet(isPresented: $showingReviewSheet) {
+            ReviewsView(product: product)
+        }
+        .sheet(isPresented: $showingShareSheet) {
+            ShareSheet(items: [product.name, product.description])
+        }
+    }
+    
+    private func addToCart() {
+        // Log the add to cart event
+        let eventData: [String: Any] = [
+            "productId": product.id.uuidString,
+            "productName": product.name,
+            "price": product.price,
+            "quantity": quantity,
+            "color": selectedColor ?? "N/A",
+            "size": selectedSize ?? "N/A"
+        ]
+        
+        do {
+            // Add to cart logic here
+            cartViewModel.addItem(product, quantity: quantity, selectedColor: selectedColor, selectedSize: selectedSize)
+            
+            // Log success
+            Zipy.logMessage("Product added to cart successfully")
+            
+            // Log custom event
+            let jsonData = try JSONSerialization.data(withJSONObject: eventData)
+            if let jsonString = String(data: jsonData, encoding: .utf8) {
+                Zipy.logMessage("Add to cart event: \(jsonString)")
+            }
+            
+            // Dismiss the detail view
+                presentationMode.wrappedValue.dismiss()
+        } catch {
+            // Log error
+            let message = "Failed to add product to cart"
+            let error = NSError(
+                domain: "com.ecommerce.cart",
+                code: 500,
+                userInfo: [
+                    NSLocalizedDescriptionKey: message,
+                    "errorType": "CartError",
+                    "severity": "high",
+                    "productId": product.id.uuidString
+                ]
+            )
+            Zipy.logError(message, exceptionObj: error)
+        }
+    }
+}
+
+struct ColorOption: View {
+    let color: String
+    let isSelected: Bool
+    let action: () -> Void
+    
+    var body: some View {
+        Button(action: action) {
+            Text(color)
+                .font(.subheadline)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+                .background(isSelected ? ColorTheme.primary : Color.white)
+                .foregroundColor(isSelected ? .white : .black)
+                .cornerRadius(15)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 15)
+                        .stroke(isSelected ? ColorTheme.primary : Color.gray.opacity(0.3), lineWidth: 1)
+                )
+        }
+    }
+}
+
+struct SizeOption: View {
+    let size: String
+    let isSelected: Bool
+    let action: () -> Void
+    
+    var body: some View {
+        Button(action: action) {
+            Text(size)
+                .font(.subheadline)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+                .background(isSelected ? ColorTheme.primary : Color.white)
+                .foregroundColor(isSelected ? .white : .black)
+                .cornerRadius(15)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 15)
+                        .stroke(isSelected ? ColorTheme.primary : Color.gray.opacity(0.3), lineWidth: 1)
+                )
+        }
+    }
+}
+
+struct ReviewsView: View {
+    let product: Product
+    
+    var body: some View {
+        NavigationView {
+            List {
+                Section(header: Text("Rating & Reviews")) {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(String(format: "%.1f", product.rating))
+                                .font(.system(size: 48, weight: .bold))
+                            
+                            Text("\(product.reviewCount) ratings")
+                                .font(.subheadline)
+                                .foregroundColor(.gray)
+                        }
+                        
+                        Spacer()
+                        
+                        VStack(alignment: .trailing, spacing: 4) {
+                            ForEach((1...5).reversed(), id: \.self) { rating in
+                                HStack(spacing: 8) {
+                                    Text("\(rating)")
+                                    Image(systemName: "star.fill")
+                                        .foregroundColor(.yellow)
+                                    ProgressView(value: Double.random(in: 0...1))
+                                        .frame(width: 100)
+                                }
+                            }
+                        }
+                    }
+                    .padding(.vertical)
                 }
             }
-            .navigationBarItems(trailing: Button("Done") {
-                presentationMode.wrappedValue.dismiss()
+            .navigationTitle("Reviews")
+            .navigationBarItems(trailing: Button("Close") {
+                // Handle close
             })
         }
     }
+}
+
+struct ShareSheet: UIViewControllerRepresentable {
+    let items: [Any]
+    
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        let controller = UIActivityViewController(activityItems: items, applicationActivities: nil)
+        return controller
+    }
+    
+    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }
 
 struct CategoryView: View {
@@ -500,6 +949,48 @@ struct ProductListView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
+                
+                // Network Test Section
+                VStack(spacing: 12) {
+                    Text("API Test Buttons")
+                        .font(.headline)
+                    
+                    HStack(spacing: 12) {
+                        Button("GET Success") {
+                            viewModel.performGetSuccess()
+                        }
+                        .buttonStyle(NetworkButtonStyle(color: .green))
+                        
+                        Button("GET Fail") {
+                            viewModel.performGetFail()
+                        }
+                        .buttonStyle(NetworkButtonStyle(color: .red))
+                    }
+                    
+                    HStack(spacing: 12) {
+                        Button("POST Success") {
+                            viewModel.performPostSuccess()
+                        }
+                        .buttonStyle(NetworkButtonStyle(color: .blue))
+                        
+                        Button("POST Fail") {
+                            viewModel.performPostFail()
+                        }
+                        .buttonStyle(NetworkButtonStyle(color: .orange))
+                    }
+                    
+                    if !viewModel.networkResponse.isEmpty {
+                        Text(viewModel.networkResponse)
+                            .font(.caption)
+                            .foregroundColor(.gray)
+                            .padding(.top, 8)
+                            .multilineTextAlignment(.center)
+                    }
+                }
+                .padding()
+                .background(Color(UIColor.systemGray6))
+                .cornerRadius(12)
+                .padding(.horizontal)
                 
                 // Products Grid
                 if filteredProducts.isEmpty {
@@ -612,6 +1103,48 @@ struct SportsView: View {
                         .foregroundColor(ColorTheme.primary)
                     }
                 }
+                .padding(.horizontal)
+                
+                // Network Test Section
+                VStack(spacing: 12) {
+                    Text("API Test Buttons")
+                        .font(.headline)
+                    
+                    HStack(spacing: 12) {
+                        Button("GET Success") {
+                            viewModel.performGetSuccess()
+                        }
+                        .buttonStyle(NetworkButtonStyle(color: .green))
+                        
+                        Button("GET Fail") {
+                            viewModel.performGetFail()
+                        }
+                        .buttonStyle(NetworkButtonStyle(color: .red))
+                    }
+                    
+                    HStack(spacing: 12) {
+                        Button("POST Success") {
+                            viewModel.performPostSuccess()
+                        }
+                        .buttonStyle(NetworkButtonStyle(color: .blue))
+                        
+                        Button("POST Fail") {
+                            viewModel.performPostFail()
+                        }
+                        .buttonStyle(NetworkButtonStyle(color: .orange))
+                    }
+                    
+                    if !viewModel.networkResponse.isEmpty {
+                        Text(viewModel.networkResponse)
+                            .font(.caption)
+                            .foregroundColor(.gray)
+                            .padding(.top, 8)
+                            .multilineTextAlignment(.center)
+                    }
+                }
+                .padding()
+                .background(Color(UIColor.systemGray6))
+                .cornerRadius(12)
                 .padding(.horizontal)
                 
                 if filteredProducts.isEmpty {
@@ -727,77 +1260,40 @@ struct SubcategoryDetailView: View {
 }
 
 struct FilterView: View {
-    @Environment(\.presentationMode) var presentationMode
     @Binding var priceRange: ClosedRange<Double>
-    @State private var lowerBound: Double
-    @State private var upperBound: Double
-    
-    init(priceRange: Binding<ClosedRange<Double>>) {
-        self._priceRange = priceRange
-        self._lowerBound = State(initialValue: priceRange.wrappedValue.lowerBound)
-        self._upperBound = State(initialValue: priceRange.wrappedValue.upperBound)
-    }
+    @Environment(\.presentationMode) var presentationMode
     
     var body: some View {
         NavigationView {
-            Form {
-                Section(header: Text("Price Range")) {
-                    VStack {
-                        HStack {
-                            Text("$\(Int(lowerBound))")
-                            Spacer()
-                            Text("$\(Int(upperBound))")
-                        }
-                        
-                        RangeSlider(value: Binding(
-                            get: { lowerBound...upperBound },
-                            set: { newValue in
-                                lowerBound = newValue.lowerBound
-                                upperBound = newValue.upperBound
-                            }
-                        ), in: 0...1000)
-                    }
-                }
+            VStack(spacing: 20) {
+                Text("Filter by Price")
+                    .font(.headline)
+                
+                // Example slider for the lower bound
+                Text("Min: \(Int(priceRange.lowerBound))")
+                Slider(value: Binding(
+                    get: { priceRange.lowerBound },
+                    set: { priceRange = $0...priceRange.upperBound }
+                ), in: 0...priceRange.upperBound)
+                
+                // Example slider for the upper bound
+                Text("Max: \(Int(priceRange.upperBound))")
+                Slider(value: Binding(
+                    get: { priceRange.upperBound },
+                    set: { priceRange = priceRange.lowerBound...$0 }
+                ), in: priceRange.lowerBound...1000)
+                
+                Spacer()
             }
-            .navigationTitle("Filter")
-            .navigationBarItems(
-                leading: Button("Cancel") {
-                    presentationMode.wrappedValue.dismiss()
-                },
-                trailing: Button("Apply") {
-                    priceRange = lowerBound...upperBound
-                    presentationMode.wrappedValue.dismiss()
-                }
-            )
+            .padding()
+            .navigationBarTitle("Filters", displayMode: .inline)
+            .navigationBarItems(trailing: Button("Done") {
+                presentationMode.wrappedValue.dismiss()
+            })
         }
     }
 }
 
-struct RangeSlider: View {
-    @Binding var value: ClosedRange<Double>
-    let bounds: ClosedRange<Double>
-    
-    init(value: Binding<ClosedRange<Double>>, in bounds: ClosedRange<Double>) {
-        self._value = value
-        self.bounds = bounds
-    }
-    
-    var body: some View {
-        GeometryReader { geometry in
-            HStack {
-                Slider(value: Binding(
-                    get: { value.lowerBound },
-                    set: { value = $0...value.upperBound }
-                ), in: bounds)
-                
-                Slider(value: Binding(
-                    get: { value.upperBound },
-                    set: { value = value.lowerBound...$0 }
-                ), in: bounds)
-            }
-        }
-    }
-}
 
 struct FeaturedItemsView: View {
     let products: [Product]

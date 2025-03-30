@@ -7,7 +7,7 @@ struct eCommerceAppApp: App {
     
     init() {
         print("hellll")
-        Zipy.initialize("8a9e7842")
+        Zipy.initialize("6d2b9556")
     }
     
     var body: some Scene {

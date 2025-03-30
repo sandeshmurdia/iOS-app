@@ -5,7 +5,7 @@ options:
     iOS: 14.0
 packages:
   ZipyiOS:
-    path: /Users/namrata/Downloads/ZipyiOS
+    path: /Users/sandesh/zipy-mobilesdk-ios/ZipyiOS
 targets:
   eCommerceApp:
     type: application
