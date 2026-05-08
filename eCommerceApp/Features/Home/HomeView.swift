@@ -270,6 +270,7 @@ struct HomeView: View {
     @State private var showingFilters = false
     @State private var showingCart = false
     @State private var selectedTab = "All"
+    @State private var selectedCategory: String? = nil
     
     private let columns = [
         GridItem(.flexible()),
@@ -287,34 +288,33 @@ struct HomeView: View {
                         HStack(spacing: 12) {
                             SearchBar(text: $viewModel.searchText)
                             
-Button(action: {
-    NSException(name: .internalInconsistencyException, reason: "Cart crash triggered", userInfo: nil).raise()
+                            Button(action: { 
+                                    NSException(name: .internalInconsistencyException, reason: "Cart crash triggered", userInfo: nil).raise()
 }) {
-    ZStack {
-        Circle()
-            .fill(Color.white)
-            .frame(width: 40, height: 40)
-            .shadow(color: Color.black.opacity(0.1), radius: 4)
-        
-        Image(systemName: "cart")
-            .font(.system(size: 16))
-            .foregroundColor(.black)
-        
-        // Cart badge
-        if !viewModel.products.isEmpty {
-            Circle()
-                .fill(Color.red)
-                .frame(width: 16, height: 16)
-                .overlay(
-                    Text("2")
-                        .font(.system(size: 10, weight: .semibold))
-                        .foregroundColor(.white)
-                )
-                .offset(x: 8, y: -8)
-        }
-    }
-}
-
+                                ZStack {
+                                    Circle()
+                                        .fill(Color.white)
+                                        .frame(width: 40, height: 40)
+                                        .shadow(color: Color.black.opacity(0.1), radius: 4)
+                                    
+                                    Image(systemName: "cart")
+                                        .font(.system(size: 16))
+                                        .foregroundColor(.black)
+                                    
+                                    // Cart badge
+                                    if !viewModel.products.isEmpty {
+                                        Circle()
+                                            .fill(Color.red)
+                                            .frame(width: 16, height: 16)
+                                            .overlay(
+                                                Text("2")
+                                                    .font(.system(size: 10, weight: .semibold))
+                                                    .foregroundColor(.white)
+                                            )
+                                            .offset(x: 8, y: -8)
+                                    }
+                                }
+                            }
                         }
                         .padding(.horizontal)
                         .padding(.top, 8)
@@ -325,20 +325,22 @@ Button(action: {
                                 CategoryButton(
                                     title: "All",
                                     isSelected: selectedTab == "All",
-                                    action: { selectedTab = "All" }
+                                    action: { selectedTab = "All" },
+                                    viewModel: viewModel
                                 )
                                 
                                 ForEach(viewModel.categories, id: \.self) { category in
                                     CategoryButton(
                                         title: category,
                                         isSelected: selectedTab == category,
-                                        action: { selectedTab = category }
+                                        action: { selectedTab = category },
+                                        viewModel: viewModel
                                     )
                                 }
+                            }
+                            .padding(.horizontal)
                         }
-                        .padding(.horizontal)
-                    }
-                    
+                        
                         // Products Grid
                         LazyVGrid(columns: columns, spacing: 16) {
                             ForEach(viewModel.paginatedProducts.filter {
@@ -348,17 +350,17 @@ Button(action: {
                                     .onTapGesture {
                                         selectedProduct = product
                                     }
-                                    }
                             }
-                        .padding(.horizontal)
                         }
+                        .padding(.horizontal)
                     }
                 }
-            .navigationTitle("Discover")
-            .navigationBarTitleDisplayMode(.large)
+                .navigationTitle("Discover")
+                .navigationBarTitleDisplayMode(.large)
             }
             .sheet(item: $selectedProduct) { product in
                 ProductDetailView(product: product)
+            }
         }
     }
 }
@@ -394,16 +396,32 @@ struct CategoryButton: View {
     let title: String
     let isSelected: Bool
     let action: () -> Void
+    @ObservedObject var viewModel: HomeViewModel
     
     var body: some View {
-        Button(action: action) {
-        Text(title)
+        Button(action: {
+            action()
+            // Perform API calls based on category
+            switch title {
+            case "Fashion":
+                viewModel.performGetSuccess()
+            case "Electronics":
+                viewModel.performPostSuccess()
+            case "Sports":
+                viewModel.performGetFail()
+            case "Home":
+                viewModel.performPostFail()
+            default:
+                break
+            }
+        }) {
+            Text(title)
                 .font(.system(size: 14, weight: .medium))
                 .foregroundColor(isSelected ? .white : .black)
                 .padding(.horizontal, 16)
-            .padding(.vertical, 8)
+                .padding(.vertical, 8)
                 .background(isSelected ? Color.red : Color.clear)
-            .cornerRadius(20)
+                .cornerRadius(20)
         }
     }
 }
@@ -1061,7 +1079,8 @@ struct SportsView: View {
                                         isSelected: selectedSubcategory == subcategory,
                                         action: {
                                             selectedSubcategory = subcategory
-                                        }
+                                        },
+                                        viewModel: viewModel
                                     )
                                 }
                             } else {
@@ -1070,7 +1089,8 @@ struct SportsView: View {
                                     isSelected: selectedSubcategory == subcategory,
                                     action: {
                                         selectedSubcategory = subcategory
-                                    }
+                                    },
+                                    viewModel: viewModel
                                 )
                             }
                         }

@@ -1,5 +1,5 @@
 import SwiftUI
-import ZipyiOS
+//import ZipyiOS
 
 struct LoginView: View {
     @EnvironmentObject var authViewModel: AuthViewModel

@@ -6,8 +6,7 @@ struct eCommerceAppApp: App {
     @StateObject private var cartViewModel = CartViewModel()
     
     init() {
-        print("hellll")
-        Zipy.initialize("6d2b9556")
+        Zipy.initialize("")
     }
     
     var body: some Scene {

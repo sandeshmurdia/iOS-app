@@ -3,14 +3,45 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 54;
+	objectVersion = 60;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		020D3BFE2E4B321B00263819 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 020D3BFD2E4B321B00263819 /* ZipyiOS */; };
+		02D6B4602E6AC316000D14AE /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02D6B45F2E6AC316000D14AE /* ZipyiOS */; };
+		02D6B4642E6AE1ED000D14AE /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02D6B4632E6AE1ED000D14AE /* ZipyiOS */; };
+		02D6B4672E6AE23F000D14AE /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02D6B4662E6AE23F000D14AE /* ZipyiOS */; };
+		02D6B46A2E6AE2A4000D14AE /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02D6B4692E6AE2A4000D14AE /* ZipyiOS */; };
+		02D6B46D2E6AE33E000D14AE /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02D6B46C2E6AE33E000D14AE /* ZipyiOS */; };
+		02D6B4702E6AEEDF000D14AE /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02D6B46F2E6AEEDF000D14AE /* ZipyiOS */; };
+		02D6B4732E6AEF39000D14AE /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02D6B4722E6AEF39000D14AE /* ZipyiOS */; };
+		02F1C5F32E4C640A0082B2D1 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02F1C5F22E4C640A0082B2D1 /* ZipyiOS */; };
+		02F1C5F72E4C64770082B2D1 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02F1C5F62E4C64770082B2D1 /* ZipyiOS */; };
+		02F1C5FD2E4C6AD50082B2D1 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02F1C5FC2E4C6AD50082B2D1 /* ZipyiOS */; };
+		02F1C6002E4C7D1A0082B2D1 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02F1C5FF2E4C7D1A0082B2D1 /* ZipyiOS */; };
+		02F1C6122E4C80350082B2D1 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02F1C6112E4C80350082B2D1 /* ZipyiOS */; };
+		02F1C61A2E4C84570082B2D1 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02F1C6192E4C84570082B2D1 /* ZipyiOS */; };
+		02F1C61D2E4C85BB0082B2D1 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02F1C61C2E4C85BB0082B2D1 /* ZipyiOS */; };
+		02F1C6332E4DCA2B0082B2D1 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02F1C6322E4DCA2B0082B2D1 /* ZipyiOS */; };
+		02F1C63A2E4DCDB30082B2D1 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02F1C6392E4DCDB30082B2D1 /* ZipyiOS */; };
+		02F1C65D2E4DD9300082B2D1 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02F1C65C2E4DD9300082B2D1 /* ZipyiOS */; };
+		02F1C6622E4DDADD0082B2D1 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02F1C6612E4DDADD0082B2D1 /* ZipyiOS */; };
+		02F1C6652E4DDAFE0082B2D1 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02F1C6642E4DDAFE0082B2D1 /* ZipyiOS */; };
+		02F1C66E2E4DDC5F0082B2D1 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02F1C66D2E4DDC5F0082B2D1 /* ZipyiOS */; };
+		02F1C67A2E4DED220082B2D1 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02F1C6792E4DED220082B2D1 /* ZipyiOS */; };
+		02F1C6902E4DFB2C0082B2D1 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02F1C68F2E4DFB2C0082B2D1 /* ZipyiOS */; };
+		02F1C6982E4E04120082B2D1 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02F1C6972E4E04120082B2D1 /* ZipyiOS */; };
+		02F1C69C2E4E055C0082B2D1 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02F1C69B2E4E055C0082B2D1 /* ZipyiOS */; };
+		02F1C6A02E4E06190082B2D1 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02F1C69F2E4E06190082B2D1 /* ZipyiOS */; };
+		02F1C6A42E4E07650082B2D1 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02F1C6A32E4E07650082B2D1 /* ZipyiOS */; };
+		02F1C6A72E4E09B20082B2D1 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02F1C6A62E4E09B20082B2D1 /* ZipyiOS */; };
+		02F1C6AA2E4E0B3B0082B2D1 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02F1C6A92E4E0B3B0082B2D1 /* ZipyiOS */; };
+		02F1C6AD2E4E0BA70082B2D1 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02F1C6AC2E4E0BA70082B2D1 /* ZipyiOS */; };
+		02F1C6B52E4E0FBE0082B2D1 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02F1C6B42E4E0FBE0082B2D1 /* ZipyiOS */; };
+		02F1C6B82E4E10710082B2D1 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = 02F1C6B72E4E10710082B2D1 /* ZipyiOS */; };
 		0C40B206D2D317AD50A1776C /* AuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CF28419D1A7332E03D08184 /* AuthViewModel.swift */; };
 		1044A98946F7A4ABAB406A66 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3661E28414D240869F7A609 /* LoginView.swift */; };
 		1E62BC554B878997805D0566 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D2885BB4ECE21D3E932F26E /* ProfileView.swift */; };
-		372FD2E318504353B5BF3E04 /* ZipyiOS in Frameworks */ = {isa = PBXBuildFile; productRef = F652AFB2B351BE4A1D088803 /* ZipyiOS */; };
 		7CAA2817159145FDD4800392 /* ColorTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46EA9DB253A3C3E8A1A52722 /* ColorTheme.swift */; };
 		C039A6288DADC8ED2BF10E4C /* CartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 450E05E4D063B343A2909A92 /* CartView.swift */; };
 		D980347A8DB8B497F093000C /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05351030C45043B2538E2011 /* HomeView.swift */; };
@@ -24,9 +55,8 @@
 		450E05E4D063B343A2909A92 /* CartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CartView.swift; sourceTree = "<group>"; };
 		46EA9DB253A3C3E8A1A52722 /* ColorTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorTheme.swift; sourceTree = "<group>"; };
 		9D2885BB4ECE21D3E932F26E /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
-		ED6E8B75D94FD6782F7FD275 /* eCommerceApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = eCommerceApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		ED6E8B75D94FD6782F7FD275 /* eCommerceApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = eCommerceApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F3661E28414D240869F7A609 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
-		F87E42F7BF494CCC6830BCBD /* ZipyiOS */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ZipyiOS; path = "../zipy-mobilesdk-ios/ZipyiOS"; sourceTree = SOURCE_ROOT; };
 		FF184DB578A41C2D2DA0101A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -35,7 +65,38 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				372FD2E318504353B5BF3E04 /* ZipyiOS in Frameworks */,
+				02F1C6AD2E4E0BA70082B2D1 /* ZipyiOS in Frameworks */,
+				02F1C6902E4DFB2C0082B2D1 /* ZipyiOS in Frameworks */,
+				02D6B4602E6AC316000D14AE /* ZipyiOS in Frameworks */,
+				02D6B4642E6AE1ED000D14AE /* ZipyiOS in Frameworks */,
+				02F1C6122E4C80350082B2D1 /* ZipyiOS in Frameworks */,
+				02F1C67A2E4DED220082B2D1 /* ZipyiOS in Frameworks */,
+				02F1C6982E4E04120082B2D1 /* ZipyiOS in Frameworks */,
+				02F1C5F32E4C640A0082B2D1 /* ZipyiOS in Frameworks */,
+				02F1C6B52E4E0FBE0082B2D1 /* ZipyiOS in Frameworks */,
+				02F1C61D2E4C85BB0082B2D1 /* ZipyiOS in Frameworks */,
+				02D6B46A2E6AE2A4000D14AE /* ZipyiOS in Frameworks */,
+				02F1C6332E4DCA2B0082B2D1 /* ZipyiOS in Frameworks */,
+				02F1C6B82E4E10710082B2D1 /* ZipyiOS in Frameworks */,
+				02F1C5FD2E4C6AD50082B2D1 /* ZipyiOS in Frameworks */,
+				02F1C6AA2E4E0B3B0082B2D1 /* ZipyiOS in Frameworks */,
+				02F1C65D2E4DD9300082B2D1 /* ZipyiOS in Frameworks */,
+				020D3BFE2E4B321B00263819 /* ZipyiOS in Frameworks */,
+				02F1C6652E4DDAFE0082B2D1 /* ZipyiOS in Frameworks */,
+				02F1C61A2E4C84570082B2D1 /* ZipyiOS in Frameworks */,
+				02D6B4672E6AE23F000D14AE /* ZipyiOS in Frameworks */,
+				02F1C69C2E4E055C0082B2D1 /* ZipyiOS in Frameworks */,
+				02F1C6622E4DDADD0082B2D1 /* ZipyiOS in Frameworks */,
+				02F1C6A42E4E07650082B2D1 /* ZipyiOS in Frameworks */,
+				02F1C6002E4C7D1A0082B2D1 /* ZipyiOS in Frameworks */,
+				02D6B46D2E6AE33E000D14AE /* ZipyiOS in Frameworks */,
+				02F1C6A02E4E06190082B2D1 /* ZipyiOS in Frameworks */,
+				02F1C66E2E4DDC5F0082B2D1 /* ZipyiOS in Frameworks */,
+				02F1C6A72E4E09B20082B2D1 /* ZipyiOS in Frameworks */,
+				02F1C63A2E4DCDB30082B2D1 /* ZipyiOS in Frameworks */,
+				02D6B4702E6AEEDF000D14AE /* ZipyiOS in Frameworks */,
+				02D6B4732E6AEF39000D14AE /* ZipyiOS in Frameworks */,
+				02F1C5F72E4C64770082B2D1 /* ZipyiOS in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -46,17 +107,8 @@
 			isa = PBXGroup;
 			children = (
 				47601703F0FD1A2545F317FB /* eCommerceApp */,
-				28D357F1108AAD969FB320D3 /* Packages */,
 				C334CFF9C6B62008AC3E3455 /* Products */,
 			);
-			sourceTree = "<group>";
-		};
-		28D357F1108AAD969FB320D3 /* Packages */ = {
-			isa = PBXGroup;
-			children = (
-				F87E42F7BF494CCC6830BCBD /* ZipyiOS */,
-			);
-			name = Packages;
 			sourceTree = "<group>";
 		};
 		28E6B19C1E7E54F538D97793 /* Cart */ = {
@@ -162,7 +214,38 @@
 			);
 			name = eCommerceApp;
 			packageProductDependencies = (
-				F652AFB2B351BE4A1D088803 /* ZipyiOS */,
+				020D3BFD2E4B321B00263819 /* ZipyiOS */,
+				02F1C5F22E4C640A0082B2D1 /* ZipyiOS */,
+				02F1C5F62E4C64770082B2D1 /* ZipyiOS */,
+				02F1C5FC2E4C6AD50082B2D1 /* ZipyiOS */,
+				02F1C5FF2E4C7D1A0082B2D1 /* ZipyiOS */,
+				02F1C6112E4C80350082B2D1 /* ZipyiOS */,
+				02F1C6192E4C84570082B2D1 /* ZipyiOS */,
+				02F1C61C2E4C85BB0082B2D1 /* ZipyiOS */,
+				02F1C6322E4DCA2B0082B2D1 /* ZipyiOS */,
+				02F1C6392E4DCDB30082B2D1 /* ZipyiOS */,
+				02F1C65C2E4DD9300082B2D1 /* ZipyiOS */,
+				02F1C6612E4DDADD0082B2D1 /* ZipyiOS */,
+				02F1C6642E4DDAFE0082B2D1 /* ZipyiOS */,
+				02F1C66D2E4DDC5F0082B2D1 /* ZipyiOS */,
+				02F1C6792E4DED220082B2D1 /* ZipyiOS */,
+				02F1C68F2E4DFB2C0082B2D1 /* ZipyiOS */,
+				02F1C6972E4E04120082B2D1 /* ZipyiOS */,
+				02F1C69B2E4E055C0082B2D1 /* ZipyiOS */,
+				02F1C69F2E4E06190082B2D1 /* ZipyiOS */,
+				02F1C6A32E4E07650082B2D1 /* ZipyiOS */,
+				02F1C6A62E4E09B20082B2D1 /* ZipyiOS */,
+				02F1C6A92E4E0B3B0082B2D1 /* ZipyiOS */,
+				02F1C6AC2E4E0BA70082B2D1 /* ZipyiOS */,
+				02F1C6B42E4E0FBE0082B2D1 /* ZipyiOS */,
+				02F1C6B72E4E10710082B2D1 /* ZipyiOS */,
+				02D6B45F2E6AC316000D14AE /* ZipyiOS */,
+				02D6B4632E6AE1ED000D14AE /* ZipyiOS */,
+				02D6B4662E6AE23F000D14AE /* ZipyiOS */,
+				02D6B4692E6AE2A4000D14AE /* ZipyiOS */,
+				02D6B46C2E6AE33E000D14AE /* ZipyiOS */,
+				02D6B46F2E6AEEDF000D14AE /* ZipyiOS */,
+				02D6B4722E6AEF39000D14AE /* ZipyiOS */,
 			);
 			productName = eCommerceApp;
 			productReference = ED6E8B75D94FD6782F7FD275 /* eCommerceApp.app */;
@@ -175,9 +258,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
-				TargetAttributes = {
-				};
+				LastUpgradeCheck = 1640;
 			};
 			buildConfigurationList = A1B7FB5414B702279497D05B /* Build configuration list for PBXProject "eCommerceApp" */;
 			compatibilityVersion = "Xcode 14.0";
@@ -189,7 +270,7 @@
 			);
 			mainGroup = 00BDDBA6450C8D5EE2F17740;
 			packageReferences = (
-				4B15CA5AABAB4E7DE6B6CBE3 /* XCLocalSwiftPackageReference "/Users/sandesh/zipy-mobilesdk-ios/ZipyiOS" */,
+				02D6B4712E6AEF39000D14AE /* XCLocalSwiftPackageReference "../zipy-mobilesdk-ios/zipy-iossdk-release-test" */,
 			);
 			projectDirPath = "";
 			projectRoot = "";
@@ -223,6 +304,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = eCommerceApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -239,6 +321,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = eCommerceApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -253,6 +336,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -260,6 +344,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_MODULES_AUTOLINK = NO;
 				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
 				CLANG_WARN_BOOL_CONVERSION = YES;
 				CLANG_WARN_COMMA = YES;
@@ -284,8 +369,10 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = ZDZWM9M58R;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -301,12 +388,14 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				MACH_O_TYPE = "";
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_MODULES_AUTOLINK = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 			};
@@ -316,6 +405,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
@@ -323,6 +413,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_MODULES_AUTOLINK = NO;
 				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
 				CLANG_WARN_BOOL_CONVERSION = YES;
 				CLANG_WARN_COMMA = YES;
@@ -347,8 +438,10 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = ZDZWM9M58R;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -358,11 +451,13 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				MACH_O_TYPE = "";
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_MODULES_AUTOLINK = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
 			};
@@ -392,14 +487,138 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		4B15CA5AABAB4E7DE6B6CBE3 /* XCLocalSwiftPackageReference "/Users/sandesh/zipy-mobilesdk-ios/ZipyiOS" */ = {
+		02D6B4712E6AEF39000D14AE /* XCLocalSwiftPackageReference "../zipy-mobilesdk-ios/zipy-iossdk-release-test" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = "/Users/sandesh/zipy-mobilesdk-ios/ZipyiOS";
+			relativePath = "../zipy-mobilesdk-ios/zipy-iossdk-release-test";
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		F652AFB2B351BE4A1D088803 /* ZipyiOS */ = {
+		020D3BFD2E4B321B00263819 /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02D6B45F2E6AC316000D14AE /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02D6B4632E6AE1ED000D14AE /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02D6B4662E6AE23F000D14AE /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02D6B4692E6AE2A4000D14AE /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02D6B46C2E6AE33E000D14AE /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02D6B46F2E6AEEDF000D14AE /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02D6B4722E6AEF39000D14AE /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02F1C5F22E4C640A0082B2D1 /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02F1C5F62E4C64770082B2D1 /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02F1C5FC2E4C6AD50082B2D1 /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02F1C5FF2E4C7D1A0082B2D1 /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02F1C6112E4C80350082B2D1 /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02F1C6192E4C84570082B2D1 /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02F1C61C2E4C85BB0082B2D1 /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02F1C6322E4DCA2B0082B2D1 /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02F1C6392E4DCDB30082B2D1 /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02F1C65C2E4DD9300082B2D1 /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02F1C6612E4DDADD0082B2D1 /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02F1C6642E4DDAFE0082B2D1 /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02F1C66D2E4DDC5F0082B2D1 /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02F1C6792E4DED220082B2D1 /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02F1C68F2E4DFB2C0082B2D1 /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02F1C6972E4E04120082B2D1 /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02F1C69B2E4E055C0082B2D1 /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02F1C69F2E4E06190082B2D1 /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02F1C6A32E4E07650082B2D1 /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02F1C6A62E4E09B20082B2D1 /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02F1C6A92E4E0B3B0082B2D1 /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02F1C6AC2E4E0BA70082B2D1 /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02F1C6B42E4E0FBE0082B2D1 /* ZipyiOS */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ZipyiOS;
+		};
+		02F1C6B72E4E10710082B2D1 /* ZipyiOS */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = ZipyiOS;
 		};
